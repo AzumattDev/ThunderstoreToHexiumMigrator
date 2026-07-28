@@ -1,0 +1,9 @@
+bin/
+obj/
+publish/
+downloads/
+migration-state.json
+migration-plan.csv
+appsettings.json
+*.log
+.idea
