@@ -49,21 +49,21 @@ deprecated on Thunderstore, not the latest version, tagged Modpacks, tagged NSFW
 
 ### Config reference
 
-| Field | Purpose | Default |
-|---|---|---|
-| `Namespace` | Your Thunderstore/Hexium author or team name | *(required)* |
-| `HexiumAuthorization` | Full `Authorization` header value for Hexium API requests | `""` |
-| `DownloadDirectory` | Where downloaded package zips are cached | `downloads` |
-| `StateFile` | JSON file tracking migration progress, for safe resuming | `migration-state.json` |
-| `LatestVersionsOnly` | Only migrate each mod's newest version. Override per-run with `--all-versions` or `--latest-only` | `true` |
-| `SkipModpacks` | Skip packages tagged Thunderstore's "Modpacks" category. Override per-run with `--skip-modpacks` | `false` |
-| `SkipNsfw` | Skip packages Thunderstore flags as NSFW. Override per-run with `--skip-nsfw` | `false` |
-| `IncludeDeprecated` | Migrate mods marked deprecated on Thunderstore instead of skipping them. Override per-run with `--include-deprecated` | `false` |
-| `OnlyThunderstoreCommunities` | Restrict discovery to these Thunderstore community identifiers only. Override per-run with `--communities id1,id2` | `[]` (no restriction) |
-| `OnlyModNames` | Restrict the plan to only these mod names. Override per-run with `--only mod1,mod2` | `[]` (no restriction) |
-| `ExtraModCommunities` | Extra Hexium communities to additionally upload a mod to, on top of its auto-matched ones (mod name -> Hexium community identifiers). Additive, not a replacement. Easiest to set from the desktop app's "Extra Communities" column | `{}` |
-| `CommunityMapOverrides` | Manual Thunderstore-community-id -> Hexium-community-id overrides | `{}` |
-| `SkipThunderstoreCommunities` | Thunderstore community identifiers to skip entirely | `[]` |
+| Field                         | Purpose                                                                                                                                                                                                                             | Default                |
+|-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|
+| `Namespace`                   | Your Thunderstore/Hexium author or team name                                                                                                                                                                                        | *(required)*           |
+| `HexiumAuthorization`         | Full `Authorization` header value for Hexium API requests                                                                                                                                                                           | `""`                   |
+| `DownloadDirectory`           | Where downloaded package zips are cached                                                                                                                                                                                            | `downloads`            |
+| `StateFile`                   | JSON file tracking migration progress, for safe resuming                                                                                                                                                                            | `migration-state.json` |
+| `LatestVersionsOnly`          | Only migrate each mod's newest version. Override per-run with `--all-versions` or `--latest-only`                                                                                                                                   | `true`                 |
+| `SkipModpacks`                | Skip packages tagged Thunderstore's "Modpacks" category. Override per-run with `--skip-modpacks`                                                                                                                                    | `false`                |
+| `SkipNsfw`                    | Skip packages Thunderstore flags as NSFW. Override per-run with `--skip-nsfw`                                                                                                                                                       | `false`                |
+| `IncludeDeprecated`           | Migrate mods marked deprecated on Thunderstore instead of skipping them. Override per-run with `--include-deprecated`                                                                                                               | `false`                |
+| `OnlyThunderstoreCommunities` | Restrict discovery to these Thunderstore community identifiers only. Override per-run with `--communities id1,id2`                                                                                                                  | `[]` (no restriction)  |
+| `OnlyModNames`                | Restrict the plan to only these mod names. Override per-run with `--only mod1,mod2`                                                                                                                                                 | `[]` (no restriction)  |
+| `ExtraModCommunities`         | Extra Hexium communities to additionally upload a mod to, on top of its auto-matched ones (mod name -> Hexium community identifiers). Additive, not a replacement. Easiest to set from the desktop app's "Extra Communities" column | `{}`                   |
+| `CommunityMapOverrides`       | Manual Thunderstore-community-id -> Hexium-community-id overrides                                                                                                                                                                   | `{}`                   |
+| `SkipThunderstoreCommunities` | Thunderstore community identifiers to skip entirely                                                                                                                                                                                 | `[]`                   |
 
 ### Community mapping
 
@@ -152,6 +152,8 @@ this tool's. It just cuts out the other overhead sitting on top of it.
 rate-limit pacing, resumable state, all of it. It's for anyone who'd rather click through a
 migration than edit JSON and remember flags.
 
+![Main window](docs/screenshots/main-window.png)
+
 **Quick start:**
 1. Run it: `dotnet run --project Migrator.UI/Migrator.UI.csproj` (or use a published exe, see
    below). If an `appsettings.json` sits next to the app it loads automatically; otherwise use
@@ -170,6 +172,9 @@ migration than edit JSON and remember flags.
    column (Deprecated/Modpack/NSFW), an **Extra Communities** column (see
    [Cross-posting](#cross-posting-a-mod-into-extra-communities) above), a name search box, and its
    own Select all/none.
+
+   ![Communities and Mods panel](docs/screenshots/communities-and-mods.png)
+
 5. Every section (Configuration, Communities & Mods, Run, Plan, Log) collapses, click the header.
    Plan and Log start collapsed since they're empty until something's run, and both pop open on
    their own the moment you click Dry Run or Execute. Drag the bars between panels to resize them.
@@ -179,6 +184,9 @@ migration than edit JSON and remember flags.
    up where it left off, same as the CLI).
 7. **Save config...** writes an `appsettings.json` you or the CLI can reuse later, including your
    community and mod selections.
+
+![Extra Communities dialog](docs/screenshots/extra-communities-dialog.png)
+
 
 Hover any field, checkbox, or button for a tooltip explaining what it does.
 
